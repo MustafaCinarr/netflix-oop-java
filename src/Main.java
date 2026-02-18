@@ -58,6 +58,7 @@ public class Main {
 
         // Birden çok Book nesnesi oluştur ve score ekle
 
+
         Book animalFarm = new Book(
                 201,
                 "Animal Farm",
@@ -117,6 +118,10 @@ public class Main {
         System.out.println("N4: Movies By Actor (Leonardo id=2");
         netflix.showMoviesByActor(2);
 
+        System.out.println("N5: Cheaper Books Than Price");
+        netflix.showBooksCheaperThanUserInput();
 
+        System.out.println("N6 : Authors With Minimum Book Count");
+        netflix.showAuthorsWithAtLeastNBooks();
     }
 }

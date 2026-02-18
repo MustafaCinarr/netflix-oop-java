@@ -26,4 +26,8 @@ public class Book extends Material{
     public void setWriter(Person newWriter) {
         this.writer = newWriter;
     }
+
+    public Person getWriter() {
+        return writer;
+    }
 }

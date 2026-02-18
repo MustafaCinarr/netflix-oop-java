@@ -1,5 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Netflix {
 
@@ -199,9 +202,55 @@ public class Netflix {
         }
     }
 
+    //1) Stream Api / Kullanıcıdan alınan fiyattan daha ucuz kitapları listele.
 
+    public void showBooksCheaperThanUserInput() {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.println("Maksimum fiyat gir (bu fiyattan daha ucuz kitaplar listelenecek):");
+        int maxPrice = sc.nextInt();
 
+        this.materials.stream()
+                .filter(m -> m instanceof Book)
+                .map(m -> (Book) m)
+                .filter(b -> b.getPrice() < maxPrice)
+                .sorted(java.util.Comparator.comparingInt(Book::getPrice))
+                .forEach(Book::showDetail );
+    }
 
+    //2) Stream Api / Kullanıcıdan alınan minimum kitap sayısında göre
+    // en az o kadar kitabı olan yazırları listele.
+
+    public void showAuthorsWithAtLeastNBooks() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Minimum kitap sayısı gir: ");
+        int minCount = sc.nextInt();
+
+        //1) Yazar göre kitap say
+
+        Map<Person, Long> authorCounts = this.materials.stream()
+                .filter(m -> m instanceof Book)
+                .map(m-> (Book) m)
+                .collect(Collectors.groupingBy(Book::getWriter,Collectors.counting()));
+
+        //2) Eşiğe göre filtrele + çok yazandan aza sırala
+        List<Map.Entry<Person, Long>> result = authorCounts.entrySet().stream()
+                .filter(e-> e.getValue() >= minCount)
+                .sorted((a,b)-> Long.compare(b.getValue(), a.getValue()))
+                .toList();
+
+        if (result.isEmpty()) {
+            System.out.println("En az " + minCount + " kitabı olan yazar bulunamadı.");
+            return;
+        }
+
+        System.out.println("En az " + minCount + " kitabı olan yazarlar:");
+        for (Map.Entry<Person, Long> e : result) {
+            Person writer = e.getKey();
+            long count = e.getValue();
+
+            System.out.println(writer.getFirstName() + " " + writer.getLastName() + " -> " + count + " kitap");
+        }
+    }
 
 }
